@@ -60,7 +60,8 @@ public class StudentController : Controller
         {
             var progress = await _enrollmentService.GetCourseProgressPercentageAsync(studentId, enrollment.CourseId);
             var totalLessons = enrollment.Course.Sections.SelectMany(s => s.Lessons).Count();
-            var completedLessons = (int)Math.Round((progress / 100.0) * totalLessons);
+            var completedLessonIds = await _enrollmentService.GetCompletedLessonIdsAsync(studentId, enrollment.CourseId);
+            var completedLessons = completedLessonIds.Count;
 
             viewModelList.Add(new MyCourseItemViewModel
             {

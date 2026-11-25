@@ -1,5 +1,6 @@
 using EduHub.Data.Context;
 using EduHub.Data.Entities;
+using EduHub.Data.Enums;
 using EduHub.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,7 +21,7 @@ public class EnrollmentService : IEnrollmentService
             return false;
 
         var course = await _context.Courses.FindAsync(courseId);
-        if (course == null)
+        if (course == null || course.Status != CourseStatus.Published)
             return false;
 
         // Ensure student record exists

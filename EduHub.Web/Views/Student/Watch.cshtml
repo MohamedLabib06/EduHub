@@ -129,7 +129,7 @@
 
                             @if (Model.IsCurrentLessonCompleted)
                             {
-                                <button type="submit" class="btn btn-success rounded-pill px-4" title="Lesson already completed. Click again to refresh status.">
+                                <button type="button" class="btn btn-success rounded-pill px-4" disabled>
                                     <i class="bi-check-circle-fill me-1"></i> Completed
                                 </button>
                             }
@@ -230,7 +230,7 @@
                     <div class="tab-pane fade py-3" id="instructor-content" role="tabpanel">
                         <div class="d-flex align-items-center mb-3">
                             <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px; font-size: 24px;">
-                                @(Model.Course.Instructor?.User?.FirstName.FirstOrDefault())@(Model.Course.Instructor?.User?.LastName.FirstOrDefault())
+                                @(Model.Course.Instructor?.User?.FirstName?.FirstOrDefault())@(Model.Course.Instructor?.User?.LastName?.FirstOrDefault())
                             </div>
                             <div>
                                 <h5 class="fw-bold mb-0">@Model.Course.Instructor?.User?.FirstName @Model.Course.Instructor?.User?.LastName</h5>
